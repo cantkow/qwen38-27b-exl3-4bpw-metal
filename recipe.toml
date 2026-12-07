@@ -1,0 +1,55 @@
+# Recipe defaults. `local.toml` next to this file overrides them for this Mac (copy local.example.toml);
+# an upper-case environment variable overrides both (e.g. DRAFTER=none CONTEXT=131072 python3 -m mac up).
+
+[model]
+# Native Apple Silicon Metal EXL3 4.00 bpw (mul1 codebook, 250x2048 Hessian calibration) quantization of
+# official Qwen/Qwen3.8-27B (64 layers: 48 Gated DeltaNet + 16 Full Attention, 408 EXL3 4bpw + 6bpw lm_head,
+# verbatim FP16 in_proj_a/b, verbatim lossless BF16 embed_tokens/norms/27-layer vision tower; 15.72 GiB on disk;
+# 6.9770 vs 6.9380 BF16 and 6.9745 CUDA EXL3 WikiText-2 PPL).
+repo = "BobClawblaw/Qwen3.8-27B-EXL3-4bpw"
+revision = "98154c12d30662f0b1e05dd61f3c17043f053039"
+served_name = "Qwen3.8-27B-EXL3-4bpw"
+model_dir = ""                   # optional pre-staged checkpoint directory; empty downloads the pinned HF snapshot
+
+# External DFlash2 speculative drafter for Qwen3.8-27B.
+# Unused when serve.drafter = "none" or serve.profile = "reference".
+drafter_repo = "z-lab/Qwen3.8-27B-DFlash2"
+drafter_revision = "50307d4c4cde6860d4eee73e2547cd786fe8e8a4"
+drafter_dir = ""                 # optional pre-staged drafter directory; empty downloads the pinned HF snapshot
+
+[engine]
+# Native Apple Silicon Metal EXL3 + Vision + DFlash2 branch on BobClawblaw/TensorFold.
+tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_branch = "feat/qwen4-metal4-unified"
+tensorfold_sha = "751e3f2f70b012c27c0285040501d79f48633eb6"
+tensorfold_src = ""              # optional local TensorFold checkout; `build` adds a detached worktree under tf_cache
+zig = "~/.local/zig-0.17.0/zig"  # Zig 0.17.0 (.zig-version in the checkout); falls back to `zig` on PATH
+binary = ""                      # optional prebuilt tensorfold-native to serve with instead of the pinned build
+lib_dir = ""                     # optional dir with prebuilt libtfgrammar.dylib / libturbojpeg.0.dylib / libwebpdecoder.3.dylib
+build_grammar = true             # build pinned xgrammar v0.2.8 -> ../lib/libtfgrammar.dylib for JSON Schema / regex / tools
+build_codecs = true              # when vision=true, build pinned libjpeg-turbo 3.1.4.1 & libwebp 1.6.0 into ../lib if missing
+
+[local]
+host = "127.0.0.1"
+port = 30000
+hf_cache = "~/.cache/huggingface"
+tf_cache = "~/.cache/tensorfold-qwen38-27b-exl3-4bpw-metal"
+
+[serve]
+profile = "chat"                 # chat (speculative drafts) | reference (--no-drafts, plain target decode)
+vision = true                    # load the 27-layer BF16 Qwen-VL vision tower (--vision, up to 4 images/req)
+context = 65536                  # 65K BF16 KV context by default (up to 262144 on 64 GB+ Macs)
+parallel = 1                     # 1 stream by default (avoids cold multi-slot calibration cost; override with PARALLEL=2)
+drafts = true                    # enable speculative decoding
+drafter = "dflash2"              # dflash2 (z-lab/Qwen3.8-27B-DFlash2) | none
+thinking = false                 # off by default; requests or THINKING=true can enable reasoning_content
+instruct_sampling = "card"       # card (model-card defaults) | off
+max_tokens = 32768
+temperature = ""                 # "" lets clients or instruct-sampling choose; set "0" to force greedy default
+prompt_cache_gib = 8.0           # in-memory prefix cache budget (GiB)
+loop_guard = false
+dashboard = false
+api_key = ""
+extra_args = ""
+extra_env = ""
+min_ram_gib = 32                 # Apple Silicon unified memory floor (set 0 to bypass check)

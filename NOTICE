@@ -1,0 +1,22 @@
+Third-Party Notices and Provenance
+
+1. TensorFold
+This recipe builds and runs TensorFold (https://github.com/ashhart/TensorFold,
+Apache License 2.0, copyright the TensorFold contributors), extended on the `feat/qwen4-metal4-unified`
+branch of BobClawblaw/TensorFold (https://github.com/BobClawblaw/TensorFold/tree/feat/qwen4-metal4-unified)
+with native Apple Silicon Metal EXL3 serving, vision, and DFlash2 support for qwen3_5 dense models (`qwen27`).
+See LICENSES/Apache-2.0.txt for the Apache License 2.0 text.
+
+2. Upstream Model Weights
+Qwen/Qwen3.8-27B (https://huggingface.co/Qwen/Qwen3.8-27B) is licensed under Apache License 2.0.
+The quantized EXL3 4.00 bpw checkpoint at BobClawblaw/Qwen3.8-27B-EXL3-4bpw
+(https://huggingface.co/BobClawblaw/Qwen3.8-27B-EXL3-4bpw) inherits Apache License 2.0.
+
+3. Speculative Drafter Weights
+- z-lab/Qwen3.8-27B-DFlash2 (https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2)
+See the drafter repository for its model license and terms.
+
+4. Optional Native Libraries Built by `python3 -m mac build`
+- xgrammar (https://github.com/mlc-ai/xgrammar, Apache License 2.0)
+- libjpeg-turbo (https://github.com/libjpeg-turbo/libjpeg-turbo, IJG / Modified BSD / zlib)
+- libwebp (https://github.com/webmproject/libwebp, BSD 3-Clause)

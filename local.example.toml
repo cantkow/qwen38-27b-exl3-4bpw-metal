@@ -1,0 +1,25 @@
+# Copy to local.toml (gitignored) to override recipe.toml for this Mac.
+# Upper-case environment variables override both (e.g. PORT=30001 DRAFTER=none python3 -m mac up).
+
+[model]
+# model_dir = "/path/to/local/Qwen3.8-27B-EXL3-4bpw"
+# drafter_dir = "/path/to/local/Qwen3.8-27B-DFlash2"
+
+[engine]
+# tensorfold_src = "/path/to/local/TensorFold"
+# zig = "/path/to/zig-0.17.0/zig"
+# binary = "/path/to/prebuilt/tensorfold-native"
+# lib_dir = "/path/to/prebuilt/lib"
+
+[local]
+# host = "127.0.0.1"
+# port = 30000
+
+[serve]
+# context = 131072
+# parallel = 1
+# drafter = "dflash2"       # dflash2 | none
+# vision = true
+# thinking = false
+# instruct_sampling = "card"
+# prompt_cache_gib = 8.0
