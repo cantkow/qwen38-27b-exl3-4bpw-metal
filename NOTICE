@@ -3,7 +3,7 @@ Third-Party Notices and Provenance
 1. TensorFold
 This recipe builds and runs TensorFold (https://github.com/ashhart/TensorFold,
 Apache License 2.0, copyright the TensorFold contributors), extended on the `feat/qwen4-metal4-unified`
-branch of BobClawblaw/TensorFold (https://github.com/BobClawblaw/TensorFold/tree/feat/qwen4-metal4-unified)
+branch of cantkow/TensorFold (https://github.com/cantkow/TensorFold/tree/feat/qwen4-metal4-unified)
 with native Apple Silicon Metal EXL3 serving, vision, and DFlash2 support for qwen3_5 dense models (`qwen27`).
 See LICENSES/Apache-2.0.txt for the Apache License 2.0 text.
 
